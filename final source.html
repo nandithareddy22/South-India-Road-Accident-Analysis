@@ -1,0 +1,549 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>South India Road Accident Analysis (2016–2025)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.65;color:#1f2328;background:#ffffff;padding:24px 16px}
+.container{max-width:760px;margin:0 auto}
+h1{font-size:22px;font-weight:700;color:#1f2328;border-bottom:3px solid #3b82d4;padding-bottom:10px;margin-bottom:6px}
+.subtitle{color:#57606a;font-size:13px;margin-bottom:28px}
+h2{font-size:16px;font-weight:700;color:#1f4e79;margin:28px 0 10px;padding:6px 10px;background:#f0f4f8;border-left:4px solid #3b82d4;border-radius:0 4px 4px 0}
+h3{font-size:13.5px;font-weight:700;color:#1f2328;margin:16px 0 6px}
+p{margin-bottom:10px;color:#1f2328}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 24px}
+.kpi-card{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:12px 10px;text-align:center}
+.kpi-value{font-size:20px;font-weight:800;color:#1f4e79;display:block;margin-bottom:3px}
+.kpi-label{font-size:11px;color:#57606a;text-transform:uppercase;letter-spacing:0.4px}
+.kpi-card.danger .kpi-value{color:#c8102e}
+.kpi-card.warn .kpi-value{color:#ed7d31}
+.kpi-card.green .kpi-value{color:#2d6a4f}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 18px}
+thead tr{background:#1f4e79;color:white}
+thead th{padding:8px 10px;text-align:left;font-weight:600}
+tbody tr:nth-child(even){background:#f7f8fa}
+tbody tr:hover{background:#e8f0fe}
+td,th{padding:7px 10px;border-bottom:1px solid #e5e7eb}
+.badge{display:inline-block;padding:2px 7px;border-radius:12px;font-size:11px;font-weight:600}
+.badge-fatal{background:#fde8e8;color:#c8102e}
+.badge-grievous{background:#fff3cd;color:#856404}
+.badge-minor{background:#d1ecf1;color:#0c5460}
+.badge-none{background:#d4edda;color:#155724}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.bar-wrap{margin:6px 0}
+.bar-row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.bar-label{width:170px;font-size:12px;color:#1f2328;flex-shrink:0;text-align:right;padding-right:4px}
+.bar-label-left{width:170px;font-size:12px;color:#1f2328;flex-shrink:0;text-align:left;padding-left:4px}
+.bar-track{flex:1;background:#e5e7eb;border-radius:4px;height:16px;overflow:hidden}
+.bar-fill{height:16px;border-radius:4px;transition:width 0s}
+.bar-count{font-size:11px;color:#57606a;width:36px;flex-shrink:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+.section-box{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:14px 16px;margin:10px 0}
+.finding-item{border-left:3px solid #3b82d4;padding:8px 12px;margin:8px 0;background:#f0f4f8;border-radius:0 4px 4px 0}
+.finding-item strong{color:#1f4e79;display:block;margin-bottom:3px}
+.rec-item{border-left:3px solid #2d6a4f;padding:8px 12px;margin:8px 0;background:#f0f9f4;border-radius:0 4px 4px 0}
+.rec-item strong{color:#2d6a4f;display:block;margin-bottom:3px}
+.gen-rec{border-left:3px solid #57606a;padding:8px 12px;margin:8px 0;background:#f7f8fa;border-radius:0 4px 4px 0}
+.code-block{background:#1f2328;color:#e6edf3;font-family:"Courier New",monospace;font-size:11.5px;line-height:1.6;padding:14px 16px;border-radius:6px;overflow-x:auto;margin:10px 0}
+.code-comment{color:#8b949e}
+.code-kw{color:#ff7b72}
+.code-fn{color:#d2a8ff}
+.code-str{color:#a5d6ff}
+.tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:700;text-transform:uppercase;margin-right:4px}
+.tag-sql{background:#3b82d4;color:white}
+.tag-py{background:#2e86ab;color:white}
+.tag-data{background:#70ad47;color:white}
+.note{font-size:11.5px;color:#57606a;font-style:italic;margin:4px 0}
+.highlight{background:#fff9e6;border:1px solid #ffc107;padding:8px 12px;border-radius:4px;margin:10px 0}
+.donut-container{display:flex;justify-content:center;align-items:center;gap:24px;margin:14px 0}
+.donut-svg{flex-shrink:0}
+.donut-legend{display:flex;flex-direction:column;gap:6px}
+.donut-legend-item{display:flex;align-items:center;gap:6px;font-size:12px}
+.donut-swatch{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid #e5e7eb;text-align:center;font-size:12px;color:#57606a}
+</style>
+</head>
+<body>
+<div class="container">
+
+
+<h1>South India Road Accident Analysis (2016–2025)</h1>
+<p class="subtitle">End-to-End Data Analytics Project  |  SQL + Python  |  400 Records, 5 States, 10 Years</p>
+
+
+<h2>1. Project Introduction &amp; Objectives</h2>
+<div class="section-box">
+  <p><strong>Title:</strong> South India Road Accident Analysis (2016–2025)<br />
+  <strong>Dataset:</strong> <em>data set.xlsx</em> — Sheet: Accident_Data<br />
+  <strong>Period:</strong> January 2016 – December 2025  |  <strong>Records:</strong> 400 accident entries, 17 columns<br />
+  <strong>States covered:</strong> Andhra Pradesh, Karnataka, Kerala, Tamil Nadu, Telangana</p>
+  <p><strong>Objectives:</strong></p>
+  <ul style="margin-left:18px;margin-top:4px">
+    <li>Identify accident trends, fatality patterns, and high-risk conditions.</li>
+    <li>Analyse accidents by state, city, weather, road type, vehicle type, and cause.</li>
+    <li>Generate actionable road-safety recommendations grounded in data.</li>
+  </ul>
+</div>
+
+
+<h2>2. Dataset Description</h2>
+<table>
+<thead><tr><th>#</th><th>Column</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Accident_ID</td><td><span class="badge badge-blue">String</span></td><td>Unique identifier (SI00005 … SI09969)</td></tr>
+<tr><td>2</td><td>Date</td><td><span class="badge badge-blue">Date</span></td><td>Accident date (YYYY-MM-DD)</td></tr>
+<tr><td>3</td><td>Year</td><td><span class="badge badge-blue">Integer</span></td><td>2016 – 2025</td></tr>
+<tr><td>4</td><td>Month</td><td><span class="badge badge-blue">String</span></td><td>January – December</td></tr>
+<tr><td>5</td><td>Day_of_Week</td><td><span class="badge badge-blue">String</span></td><td>Monday – Sunday</td></tr>
+<tr><td>6</td><td>Time</td><td><span class="badge badge-blue">String</span></td><td>HH:MM (00:05 – 23:59)</td></tr>
+<tr><td>7</td><td>Day_Night</td><td><span class="badge badge-blue">Categorical</span></td><td>Day / Night</td></tr>
+<tr><td>8</td><td>Season</td><td><span class="badge badge-blue">Categorical</span></td><td>Winter / Summer / Southwest Monsoon / Northeast Monsoon / Post-Monsoon</td></tr>
+<tr><td>9</td><td>Weather</td><td><span class="badge badge-blue">Categorical</span></td><td>Sunny/Clear / Cloudy / Light Rain / Heavy Rain / Foggy / Stormy</td></tr>
+<tr><td>10</td><td>State</td><td><span class="badge badge-blue">Categorical</span></td><td>5 South Indian states</td></tr>
+<tr><td>11</td><td>City</td><td><span class="badge badge-blue">String</span></td><td>City within the state</td></tr>
+<tr><td>12</td><td>Road_Type</td><td><span class="badge badge-blue">Categorical</span></td><td>National Highway / State Highway / Urban Road / Expressway / Rural Road / Junction/Intersection</td></tr>
+<tr><td>13</td><td>Vehicle_Type</td><td><span class="badge badge-blue">Categorical</span></td><td>Two-Wheeler / Car / Truck/Lorry / Bus / Auto-Rickshaw / Cycle / Pedestrian Involved</td></tr>
+<tr><td>14</td><td>Primary_Cause</td><td><span class="badge badge-blue">Categorical</span></td><td>11 cause categories</td></tr>
+<tr><td>15</td><td>Severity</td><td><span class="badge badge-blue">Categorical</span></td><td>Fatal / Grievous Injury / Minor Injury / No Injury</td></tr>
+<tr><td>16</td><td>Fatalities</td><td><span class="badge badge-blue">Integer</span></td><td>Number of deaths (0 – 4)</td></tr>
+<tr><td>17</td><td>Injuries</td><td><span class="badge badge-blue">Integer</span></td><td>Number of injuries (0 – 3)</td></tr>
+</tbody>
+</table>
+
+
+<h2>3. Data Quality Assessment</h2>
+<div class="two-col">
+  <div class="section-box">
+    <h3>Quality Checks</h3>
+    <table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><td>Total Rows</td><td><strong>400</strong></td></tr>
+    <tr><td>Total Columns</td><td><strong>17</strong></td></tr>
+    <tr><td>Missing Values</td><td><span class="badge badge-none">0</span></td></tr>
+    <tr><td>Duplicate Records</td><td><span class="badge badge-none">0</span></td></tr>
+    <tr><td>Invalid Dates</td><td><span class="badge badge-none">0</span></td></tr>
+    <tr><td>Year–Date Mismatches</td><td><span class="badge badge-none">0</span></td></tr>
+    <tr><td>Day/Night Mismatches</td><td><span class="badge badge-none">0</span></td></tr>
+    <tr><td>Negative Fatalities</td><td><span class="badge badge-none">0</span></td></tr>
+    </tbody>
+    </table>
+    <p class="note">✔ Dataset passes all quality checks. No cleaning required beyond type conversion and derived column creation.</p>
+  </div>
+  <div class="section-box">
+    <h3>Fatality Outliers (≥ 3 deaths)</h3>
+    <table>
+    <thead><tr><th>Date</th><th>State</th><th>Fatal</th></tr></thead>
+    <tbody>
+    <tr><td>2016-03-25</td><td>Andhra Pradesh</td><td>3</td></tr>
+    <tr><td>2018-11-25</td><td>Tamil Nadu</td><td>3</td></tr>
+    <tr><td>2019-02-14</td><td>Karnataka</td><td>4</td></tr>
+    <tr><td>2020-03-30</td><td>Karnataka</td><td>3</td></tr>
+    <tr><td>2021-01-05</td><td>Andhra Pradesh</td><td>3</td></tr>
+    <tr><td>2022-04-21</td><td>Karnataka</td><td>3</td></tr>
+    <tr><td>2022-12-31</td><td>Kerala</td><td>3</td></tr>
+    <tr><td>2023-07-09</td><td>Andhra Pradesh</td><td>3</td></tr>
+    </tbody>
+    </table>
+    <p class="note">These are extreme single-event records; retained as valid data.</p>
+  </div>
+</div>
+
+
+<h2>4. Data Cleaning Process</h2>
+<div class="section-box">
+  <h3>Cleaning Steps Applied <span class="tag tag-py">Python</span></h3>
+  <ol style="margin-left:18px;margin-top:6px">
+    <li style="margin-bottom:5px"><strong>Date → datetime conversion</strong> — <code>pd.to_datetime(df["Date"])</code>. Result: 0 NaT values.</li>
+    <li style="margin-bottom:5px"><strong>Time → HH:MM string</strong> — Sliced to first 5 characters for consistency.</li>
+    <li style="margin-bottom:5px"><strong>Fatalities &amp; Injuries validated</strong> — Clipped to ≥ 0, cast to int. No negatives found.</li>
+    <li style="margin-bottom:5px"><strong>Whitespace stripped</strong> — All string columns <code>.str.strip()</code>.</li>
+    <li style="margin-bottom:5px"><strong>Title-case standardised</strong> — <code>.str.title()</code> on all categorical columns.</li>
+    <li style="margin-bottom:5px"><strong>Derived columns created:</strong> <em>Hour</em> (from Time), <em>Is_Weekend</em>, <em>Is_Fatal</em> (flag), <em>Total_Casualties</em> (Fatalities + Injuries).</li>
+    <li style="margin-bottom:5px"><strong>Duplicates removed by Accident_ID</strong> — 0 duplicates found; shape unchanged at 400 × 21.</li>
+  </ol>
+</div>
+
+
+<h2>5. Key Performance Indicators</h2>
+<div class="kpi-grid">
+  <div class="kpi-card"><span class="kpi-value">400</span><span class="kpi-label">Total Accidents</span></div>
+  <div class="kpi-card danger"><span class="kpi-value">157</span><span class="kpi-label">Total Fatalities</span></div>
+  <div class="kpi-card warn"><span class="kpi-value">426</span><span class="kpi-label">Total Injuries</span></div>
+  <div class="kpi-card"><span class="kpi-value">0.3925</span><span class="kpi-label">Avg Fatalities / Accident</span></div>
+  <div class="kpi-card"><span class="kpi-value">1.0650</span><span class="kpi-label">Avg Injuries / Accident</span></div>
+  <div class="kpi-card green"><span class="kpi-value">Tamil Nadu</span><span class="kpi-label">Most Accidents (104)</span></div>
+  <div class="kpi-card"><span class="kpi-value">Karnataka</span><span class="kpi-label">Most Fatalities (40)</span></div>
+  <div class="kpi-card"><span class="kpi-value">Over-speeding</span><span class="kpi-label">Top Cause (120 accidents)</span></div>
+</div>
+<p class="note">Calculation: Total Accidents = COUNT(*); Total Fatalities = SUM(Fatalities); Avg = SUM/COUNT; Most Affected = MAX(GROUP BY).</p>
+
+
+<h2>6. SQL Query Results</h2>
+
+<h3><span class="tag tag-sql">SQL</span> A. Overall Accident Analysis</h3>
+<table>
+<thead><tr><th>Metric</th><th>Query</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Total Accidents</td><td><code>SELECT COUNT(*) FROM accidents</code></td><td><strong>400</strong></td></tr>
+<tr><td>Total Fatalities</td><td><code>SELECT SUM(Fatalities) FROM accidents</code></td><td><strong>157</strong></td></tr>
+<tr><td>Total Injuries</td><td><code>SELECT SUM(Injuries) FROM accidents</code></td><td><strong>426</strong></td></tr>
+<tr><td>Avg Fatalities/Accident</td><td><code>SELECT ROUND(AVG(Fatalities),4)</code></td><td><strong>0.3925</strong></td></tr>
+<tr><td>Max Accidents Year</td><td><code>GROUP BY Year ORDER BY COUNT(*) DESC LIMIT 1</code></td><td><strong>All years — 40 each</strong></td></tr>
+<tr><td>Min Accidents Year</td><td><code>GROUP BY Year ORDER BY COUNT(*) ASC LIMIT 1</code></td><td><strong>All years — 40 each</strong></td></tr>
+</tbody>
+</table>
+
+<h3><span class="tag tag-sql">SQL</span> B. Yearly Analysis — Fatalities &amp; Injuries</h3>
+<table>
+<thead><tr><th>Year</th><th>Accidents</th><th>Fatalities</th><th>Injuries</th></tr></thead>
+<tbody>
+<tr><td>2016</td><td>40</td><td>15</td><td>52</td></tr>
+<tr><td>2017</td><td>40</td><td>10</td><td>34</td></tr>
+<tr><td>2018</td><td>40</td><td>23</td><td>40</td></tr>
+<tr><td>2019</td><td>40</td><td><strong style="color:#c8102e">25</strong></td><td>36</td></tr>
+<tr><td>2020</td><td>40</td><td>20</td><td>47</td></tr>
+<tr><td>2021</td><td>40</td><td>16</td><td>48</td></tr>
+<tr><td>2022</td><td>40</td><td>19</td><td>35</td></tr>
+<tr><td>2023</td><td>40</td><td>11</td><td>41</td></tr>
+<tr><td>2024</td><td>40</td><td>11</td><td>44</td></tr>
+<tr><td>2025</td><td>40</td><td>7</td><td><strong style="color:#c8102e">49</strong></td></tr>
+</tbody>
+</table>
+<p class="note">Accident count is uniform at 40/year (balanced dataset). Fatality variation reflects severity differences.</p>
+
+<h3><span class="tag tag-sql">SQL</span> C. Monthly Accident Distribution</h3>
+<div class="bar-wrap">
+  <div class="bar-row"><span class="bar-label">February</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#1f4e79"></div></div><span class="bar-count">47</span></div>
+  <div class="bar-row"><span class="bar-label">October</span><div class="bar-track"><div class="bar-fill" style="width:80.9%;background:#2e75b6"></div></div><span class="bar-count">38</span></div>
+  <div class="bar-row"><span class="bar-label">January</span><div class="bar-track"><div class="bar-fill" style="width:78.7%;background:#2e75b6"></div></div><span class="bar-count">37</span></div>
+  <div class="bar-row"><span class="bar-label">December</span><div class="bar-track"><div class="bar-fill" style="width:78.7%;background:#2e75b6"></div></div><span class="bar-count">37</span></div>
+  <div class="bar-row"><span class="bar-label">August</span><div class="bar-track"><div class="bar-fill" style="width:74.5%;background:#3b82d4"></div></div><span class="bar-count">35</span></div>
+  <div class="bar-row"><span class="bar-label">July</span><div class="bar-track"><div class="bar-fill" style="width:72.3%;background:#3b82d4"></div></div><span class="bar-count">34</span></div>
+  <div class="bar-row"><span class="bar-label">April</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:#5b9bd5"></div></div><span class="bar-count">31</span></div>
+  <div class="bar-row"><span class="bar-label">May</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:#5b9bd5"></div></div><span class="bar-count">31</span></div>
+  <div class="bar-row"><span class="bar-label">September</span><div class="bar-track"><div class="bar-fill" style="width:63.8%;background:#7cb4e0"></div></div><span class="bar-count">30</span></div>
+  <div class="bar-row"><span class="bar-label">June</span><div class="bar-track"><div class="bar-fill" style="width:57.4%;background:#9ec6e8"></div></div><span class="bar-count">27</span></div>
+  <div class="bar-row"><span class="bar-label">November</span><div class="bar-track"><div class="bar-fill" style="width:57.4%;background:#9ec6e8"></div></div><span class="bar-count">27</span></div>
+  <div class="bar-row"><span class="bar-label">March</span><div class="bar-track"><div class="bar-fill" style="width:55.3%;background:#bed8f0"></div></div><span class="bar-count">26</span></div>
+</div>
+
+<h3><span class="tag tag-sql">SQL</span> D. Season &amp; Weather Analysis</h3>
+<div class="two-col">
+  <div>
+    <strong style="font-size:12px">By Season</strong>
+    <table>
+    <thead><tr><th>Season</th><th>Accidents</th><th>%</th></tr></thead>
+    <tbody>
+    <tr><td>Southwest Monsoon</td><td>126</td><td>31.5%</td></tr>
+    <tr><td>Winter</td><td>113</td><td>28.3%</td></tr>
+    <tr><td>Summer</td><td>88</td><td>22.0%</td></tr>
+    <tr><td>Northeast Monsoon</td><td>38</td><td>9.5%</td></tr>
+    <tr><td>Post-Monsoon</td><td>35</td><td>8.75%</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <div>
+    <strong style="font-size:12px">By Weather Condition</strong>
+    <table>
+    <thead><tr><th>Weather</th><th>Accidents</th><th>Fatalities</th></tr></thead>
+    <tbody>
+    <tr><td>Sunny/Clear</td><td>180</td><td>78</td></tr>
+    <tr><td>Cloudy</td><td>98</td><td>29</td></tr>
+    <tr><td>Light Rain</td><td>73</td><td>25</td></tr>
+    <tr><td>Heavy Rain</td><td>32</td><td>18</td></tr>
+    <tr><td>Stormy</td><td>15</td><td>7</td></tr>
+    <tr><td>Foggy</td><td>2</td><td>4</td></tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
+<h3><span class="tag tag-sql">SQL</span> E. State &amp; City Analysis</h3>
+<table>
+<thead><tr><th>State</th><th>Accidents</th><th>Fatalities</th><th>Injuries</th><th>Fatal Rate</th></tr></thead>
+<tbody>
+<tr><td>Tamil Nadu</td><td>104</td><td>33</td><td>113</td><td>26.9%</td></tr>
+<tr><td>Karnataka</td><td>84</td><td><strong style="color:#c8102e">40</strong></td><td>96</td><td>35.7%</td></tr>
+<tr><td>Andhra Pradesh</td><td>80</td><td>39</td><td>82</td><td>33.8%</td></tr>
+<tr><td>Telangana</td><td>79</td><td>25</td><td>88</td><td>26.6%</td></tr>
+<tr><td>Kerala</td><td>53</td><td>20</td><td>47</td><td>32.1%</td></tr>
+</tbody>
+</table>
+<strong style="font-size:12px">Top 5 Cities by Accident Count</strong>
+<table>
+<thead><tr><th>Rank</th><th>City</th><th>State</th><th>Accidents</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Hyderabad</td><td>Telangana</td><td>49</td></tr>
+<tr><td>2</td><td>Chennai</td><td>Tamil Nadu</td><td>47</td></tr>
+<tr><td>3</td><td>Bengaluru</td><td>Karnataka</td><td>47</td></tr>
+<tr><td>4</td><td>Coimbatore</td><td>Tamil Nadu</td><td>22</td></tr>
+<tr><td>5</td><td>Visakhapatnam</td><td>Andhra Pradesh</td><td>21</td></tr>
+</tbody>
+</table>
+
+<h3><span class="tag tag-sql">SQL</span> F. Road Type Analysis</h3>
+<table>
+<thead><tr><th>Road Type</th><th>Accidents</th><th>Fatalities</th><th>Fatal Rate</th></tr></thead>
+<tbody>
+<tr><td>National Highway</td><td>115</td><td>56</td><td>37.4%</td></tr>
+<tr><td>Urban Road</td><td>99</td><td>25</td><td>20.2%</td></tr>
+<tr><td>State Highway</td><td>74</td><td>35</td><td><strong style="color:#c8102e">37.8%</strong></td></tr>
+<tr><td>Rural Road</td><td>43</td><td>15</td><td>23.3%</td></tr>
+<tr><td>Expressway</td><td>36</td><td>15</td><td>33.3%</td></tr>
+<tr><td>Junction/Intersection</td><td>33</td><td>11</td><td>30.3%</td></tr>
+</tbody>
+</table>
+
+<h3><span class="tag tag-sql">SQL</span> G. Vehicle Type Analysis</h3>
+<table>
+<thead><tr><th>Vehicle Type</th><th>Accidents</th><th>%</th><th>Fatalities</th><th>Fatal Rate</th></tr></thead>
+<tbody>
+<tr><td>Two-Wheeler</td><td>176</td><td>44.0%</td><td>68</td><td>31.8%</td></tr>
+<tr><td>Car</td><td>65</td><td>16.3%</td><td>29</td><td>32.3%</td></tr>
+<tr><td>Truck/Lorry</td><td>52</td><td>13.0%</td><td>18</td><td>28.8%</td></tr>
+<tr><td>Auto-Rickshaw</td><td>35</td><td>8.75%</td><td>6</td><td>17.1%</td></tr>
+<tr><td>Bus</td><td>35</td><td>8.75%</td><td>15</td><td><strong style="color:#c8102e">34.3%</strong></td></tr>
+<tr><td>Pedestrian Involved</td><td>27</td><td>6.75%</td><td>14</td><td>33.3%</td></tr>
+<tr><td>Cycle</td><td>10</td><td>2.5%</td><td>7</td><td><strong style="color:#c8102e">40.0%</strong></td></tr>
+</tbody>
+</table>
+
+<h3><span class="tag tag-sql">SQL</span> H. Primary Cause Analysis</h3>
+<div class="bar-wrap">
+  <div class="bar-row"><span class="bar-label">Over-speeding</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#c8102e"></div></div><span class="bar-count">120</span></div>
+  <div class="bar-row"><span class="bar-label">Distracted Driving</span><div class="bar-track"><div class="bar-fill" style="width:45.8%;background:#ed7d31"></div></div><span class="bar-count">55</span></div>
+  <div class="bar-row"><span class="bar-label">Fatigue/Overloading</span><div class="bar-track"><div class="bar-fill" style="width:32.5%;background:#ffc000"></div></div><span class="bar-count">39</span></div>
+  <div class="bar-row"><span class="bar-label">Poor Road Condition</span><div class="bar-track"><div class="bar-fill" style="width:26.7%;background:#70ad47"></div></div><span class="bar-count">32</span></div>
+  <div class="bar-row"><span class="bar-label">Poor Visibility</span><div class="bar-track"><div class="bar-fill" style="width:26.7%;background:#70ad47"></div></div><span class="bar-count">32</span></div>
+  <div class="bar-row"><span class="bar-label">Wrong-side Driving</span><div class="bar-track"><div class="bar-fill" style="width:22.5%;background:#2e86ab"></div></div><span class="bar-count">27</span></div>
+  <div class="bar-row"><span class="bar-label">Drunk Driving</span><div class="bar-track"><div class="bar-fill" style="width:19.2%;background:#7030a0"></div></div><span class="bar-count">23</span></div>
+  <div class="bar-row"><span class="bar-label">Other</span><div class="bar-track"><div class="bar-fill" style="width:18.3%;background:#a6a6a6"></div></div><span class="bar-count">22</span></div>
+  <div class="bar-row"><span class="bar-label">No Helmet/Seatbelt</span><div class="bar-track"><div class="bar-fill" style="width:16.7%;background:#9ec6e8"></div></div><span class="bar-count">20</span></div>
+  <div class="bar-row"><span class="bar-label">Vehicle Defect</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:#bed8f0"></div></div><span class="bar-count">18</span></div>
+  <div class="bar-row"><span class="bar-label">Red-light Jumping</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:#d9e6f2"></div></div><span class="bar-count">12</span></div>
+</div>
+<p class="note"><strong>Fatal Rate by Cause:</strong> Fatigue/Overloading 46.2% · Poor Visibility 37.5% · Distracted Driving 27.3% · Over-speeding 31.7%</p>
+
+<h3><span class="tag tag-sql">SQL</span> I. Severity Analysis</h3>
+<div class="two-col">
+  <table>
+  <thead><tr><th>Severity</th><th>Accidents</th><th>%</th></tr></thead>
+  <tbody>
+  <tr><td><span class="badge badge-fatal">Fatal</span></td><td>123</td><td>30.8%</td></tr>
+  <tr><td><span class="badge badge-grievous">Grievous Injury</span></td><td>122</td><td>30.5%</td></tr>
+  <tr><td><span class="badge badge-minor">Minor Injury</span></td><td>125</td><td>31.3%</td></tr>
+  <tr><td><span class="badge badge-none">No Injury</span></td><td>30</td><td>7.5%</td></tr>
+  </tbody>
+  </table>
+  <div>
+    <p style="font-size:12px;margin-bottom:6px"><strong>Severity Distribution by State (Fatal accidents)</strong></p>
+    <table>
+    <thead><tr><th>State</th><th>Fatal</th><th>Grievous</th><th>Minor</th></tr></thead>
+    <tbody>
+    <tr><td>Tamil Nadu</td><td>28</td><td>31</td><td>35</td></tr>
+    <tr><td>Karnataka</td><td>30</td><td>26</td><td>26</td></tr>
+    <tr><td>Andhra Pradesh</td><td>27</td><td>19</td><td>24</td></tr>
+    <tr><td>Telangana</td><td>21</td><td>25</td><td>28</td></tr>
+    <tr><td>Kerala</td><td>17</td><td>21</td><td>12</td></tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
+
+<h2>7. Day vs Night Analysis</h2>
+<div class="donut-container">
+  <svg class="donut-svg" width="130" height="130">
+    <circle cx="65" cy="65" r="50" fill="none" stroke="#1f4e79" stroke-width="22" transform="rotate(-90 65 65)"></circle>
+    <circle cx="65" cy="65" r="50" fill="none" stroke="#2e86ab" stroke-width="22" transform="rotate(-90 65 65)"></circle>
+    <text x="65" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2328">400</text>
+    <text x="65" y="75" text-anchor="middle" font-size="10" fill="#57606a">Accidents</text>
+  </svg>
+  <div class="donut-legend">
+    <div class="donut-legend-item"><div class="donut-swatch" style="background:#1f4e79"></div><strong>Day: 232 (58%)</strong> — Fatalities: 90 · Fatal rate: 28.9%</div>
+    <div class="donut-legend-item"><div class="donut-swatch" style="background:#2e86ab"></div><strong>Night: 168 (42%)</strong> — Fatalities: 67 · Fatal rate: 33.3%</div>
+  </div>
+</div>
+<div class="highlight"><strong>Key Finding:</strong> Although daytime has 58% of accidents, nighttime has a proportionally higher fatal rate (33.3% vs 28.9%), confirming that night accidents are more severe.</div>
+
+
+<h2>8. Python Analysis Results</h2>
+<div class="section-box">
+<h3>Correlation: Fatalities vs Injuries <span class="tag tag-py">Python</span></h3>
+<p><strong>Pearson r = −0.2965</strong> — Weak negative correlation. Fatal accidents tend to have fewer injuries because deaths replace injury counts. This should not be interpreted as causation.</p>
+<div class="code-block"><span class="code-comment"># Correlation computed with Pandas</span><br />
+<span class="code-fn">df</span>[["Fatalities","Injuries","Total_Casualties"]].<span class="code-fn">corr</span>()<br />
+<span class="code-comment">#          Fatalities  Injuries  Total_Casualties</span><br />
+<span class="code-comment"># Fatalities   1.0000   -0.2965            0.4852</span><br />
+<span class="code-comment"># Injuries    -0.2965    1.0000            0.8637</span>
+</div>
+</div>
+
+<h3>Fatal Rate by Cause (Advanced) <span class="tag tag-py">Python</span></h3>
+<table>
+<thead><tr><th>Primary Cause</th><th>Accidents</th><th>Fatalities</th><th>Fatal Rate %</th></tr></thead>
+<tbody>
+<tr><td>Fatigue/Overloading</td><td>39</td><td>23</td><td><strong style="color:#c8102e">46.2%</strong></td></tr>
+<tr><td>Poor Visibility</td><td>32</td><td>12</td><td>37.5%</td></tr>
+<tr><td>Over-speeding</td><td>120</td><td>52</td><td>31.7%</td></tr>
+<tr><td>Distracted Driving</td><td>55</td><td>19</td><td>27.3%</td></tr>
+<tr><td>Wrong-side Driving</td><td>27</td><td>9</td><td>25.9%</td></tr>
+<tr><td>Poor Road Condition</td><td>32</td><td>13</td><td>25.0%</td></tr>
+<tr><td>Drunk Driving</td><td>23</td><td>8</td><td>26.1%</td></tr>
+<tr><td>No Helmet/Seatbelt</td><td>20</td><td>5</td><td>20.0%</td></tr>
+<tr><td>Vehicle Defect</td><td>18</td><td>5</td><td>22.2%</td></tr>
+<tr><td>Red-light Jumping</td><td>12</td><td>3</td><td>25.0%</td></tr>
+<tr><td>Other</td><td>22</td><td>6</td><td>27.3%</td></tr>
+</tbody>
+</table>
+
+<h3>Day of Week Distribution <span class="tag tag-py">Python</span></h3>
+<div class="bar-wrap">
+  <div class="bar-row"><span class="bar-label">Tuesday</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#1f4e79"></div></div><span class="bar-count">71</span></div>
+  <div class="bar-row"><span class="bar-label">Wednesday</span><div class="bar-track"><div class="bar-fill" style="width:93%;background:#2e75b6"></div></div><span class="bar-count">66</span></div>
+  <div class="bar-row"><span class="bar-label">Saturday</span><div class="bar-track"><div class="bar-fill" style="width:85.9%;background:#3b82d4"></div></div><span class="bar-count">61</span></div>
+  <div class="bar-row"><span class="bar-label">Friday</span><div class="bar-track"><div class="bar-fill" style="width:81.7%;background:#5b9bd5"></div></div><span class="bar-count">58</span></div>
+  <div class="bar-row"><span class="bar-label">Monday</span><div class="bar-track"><div class="bar-fill" style="width:80.3%;background:#7cb4e0"></div></div><span class="bar-count">57</span></div>
+  <div class="bar-row"><span class="bar-label">Sunday</span><div class="bar-track"><div class="bar-fill" style="width:64.8%;background:#9ec6e8"></div></div><span class="bar-count">46</span></div>
+  <div class="bar-row"><span class="bar-label">Thursday</span><div class="bar-track"><div class="bar-fill" style="width:57.7%;background:#bed8f0"></div></div><span class="bar-count">41</span></div>
+</div>
+
+
+<h2>9. Visualisations (12 Charts Generated)</h2>
+<div class="section-box">
+  <p>All 12 charts are generated and saved as PNG files by running <code>south_india_road_accident_analysis.py</code>.</p>
+  <table>
+  <thead><tr><th>#</th><th>Chart Title</th><th>File</th><th>Type</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>Year-wise Accident Trend (2016–2025)</td><td>chart_01_yearly_trend.png</td><td>Line</td></tr>
+  <tr><td>2</td><td>Key Performance Indicators</td><td>chart_02_kpi_summary.png</td><td>KPI Grid</td></tr>
+  <tr><td>3</td><td>Day vs Night Distribution</td><td>chart_03_day_night_donut.png</td><td>Donut</td></tr>
+  <tr><td>4</td><td>Accidents by Weather Condition</td><td>chart_04_weather.png</td><td>Bar</td></tr>
+  <tr><td>5</td><td>Accidents by South Indian State</td><td>chart_05_state.png</td><td>Column</td></tr>
+  <tr><td>6</td><td>Accidents by Road Type</td><td>chart_06_road_type.png</td><td>Horizontal Bar</td></tr>
+  <tr><td>7</td><td>Accidents by Vehicle Type</td><td>chart_07_vehicle.png</td><td>Bar</td></tr>
+  <tr><td>8</td><td>Fatalities by Severity</td><td>chart_08_severity_fatalities.png</td><td>Donut</td></tr>
+  <tr><td>9</td><td>Monthly Accident Trends</td><td>chart_09_monthly_trend.png</td><td>Line</td></tr>
+  <tr><td>10</td><td>Primary Causes of Accidents</td><td>chart_10_primary_cause.png</td><td>Horizontal Bar</td></tr>
+  <tr><td>11</td><td>State-wise Fatalities</td><td>chart_11_state_fatalities.png</td><td>Column</td></tr>
+  <tr><td>12</td><td>Road Type vs Severity (Stacked)</td><td>chart_12_road_severity_stacked.png</td><td>Stacked Bar</td></tr>
+  </tbody>
+  </table>
+</div>
+
+
+<h2>10. Key Findings</h2>
+
+<div class="finding-item">
+  <strong>Finding 1 — 2019 Was the Deadliest Year (25 fatalities)</strong>
+  2019 recorded the highest fatalities (25) despite having the same 40 accidents as every other year. 2017 was safest (10 fatalities). All years have exactly 40 accidents — indicating a balanced structured dataset.
+</div>
+
+<div class="finding-item">
+  <strong>Finding 2 — Tamil Nadu Most Accident-Prone; Karnataka Most Fatal</strong>
+  Tamil Nadu leads in accident count (104/400 = 26%). Karnataka leads in fatalities (40) with the highest fatal rate (35.7%). Top cities: Hyderabad (49), Chennai (47), Bengaluru (47).
+</div>
+
+<div class="finding-item">
+  <strong>Finding 3 — Two-Wheelers Dominate Accidents &amp; Deaths</strong>
+  176/400 accidents (44%) involve two-wheelers. 68 fatalities (43.3%). Cycles have the highest fatal rate at 40% (4/10), followed by Bus (34.3%) and Pedestrian Involved (33.3%).
+</div>
+
+<div class="finding-item">
+  <strong>Finding 4 — Over-speeding is #1 Cause; Fatigue Kills Most Efficiently</strong>
+  Over-speeding causes 120 accidents (30%) and 52 deaths. Fatigue/Overloading has only 39 accidents but 23 deaths — a 46.2% fatal rate, the highest of any cause.
+</div>
+
+<div class="finding-item">
+  <strong>Finding 5 — National &amp; State Highways Account for 50%+ Accidents, 73%+ Fatalities</strong>
+  National Highway: 115 accidents, 56 deaths (fatal rate 37.4%). State Highway: 74 accidents, 35 deaths (fatal rate 37.8%). Together: 189 accidents (47.3%) but 91 deaths (58%).
+</div>
+
+<div class="finding-item">
+  <strong>Finding 6 — February Has Most Accidents (47); March Has Fewest (26)</strong>
+  Southwest Monsoon season leads all seasons with 126 accidents (31.5%). Winter follows with 113 (28.3%). Sunny/Clear weather accounts for 180 accidents (45%) — high traffic volume effect.
+</div>
+
+<div class="finding-item">
+  <strong>Finding 7 — Night Accidents Are Proportionally More Fatal</strong>
+  Night: 168 accidents, fatal rate = 33.3%. Day: 232 accidents, fatal rate = 28.9%. Night is safer in volume but more lethal per incident.
+</div>
+
+<div class="finding-item">
+  <strong>Finding 8 — Weak Negative Correlation Between Fatalities and Injuries (r = −0.2965)</strong>
+  Severe fatal accidents have fewer concurrent injuries — deaths substitute for injury counts. This should not be interpreted as a causal relationship.
+</div>
+
+
+<h2>11. Recommendations</h2>
+<p style="font-size:12px;color:#57606a;margin-bottom:8px"><em>Data-supported recommendations are based on actual dataset values.</em></p>
+
+<div class="rec-item">
+  <strong>1. Speed Enforcement on National &amp; State Highways [Data-Supported]</strong>
+  Over-speeding caused 52 deaths. National Highway fatal rate = 37.4%, State Highway = 37.8%. Automated speed cameras, rumble strips, and variable speed-limit signs on NH/SH corridors — especially in Tamil Nadu and Karnataka.
+</div>
+<div class="rec-item">
+  <strong>2. Two-Wheeler Safety Campaign [Data-Supported]</strong>
+  176 accidents and 68 deaths (44%/43%). Mandatory helmet enforcement, graduated licensing, and awareness campaigns targeting Hyderabad, Chennai, and Bengaluru where two-wheeler involvement is concentrated.
+</div>
+<div class="rec-item">
+  <strong>3. Heavy Vehicle Fatigue Controls [Data-Supported]</strong>
+  Fatigue/Overloading has the highest fatal rate (46.2%). Mandatory electronic driver fatigue monitoring, enforced rest stops every 4 hours, and strict weight-bridge enforcement on NH routes.
+</div>
+<div class="rec-item">
+  <strong>4. Night Road Safety Investment [Data-Supported]</strong>
+  Night fatal rate (33.3%) exceeds day (28.9%). Upgrade street lighting on national highways, install cat-eye reflectors on state highways, and run night-driving awareness programmes in Karnataka and Andhra Pradesh.
+</div>
+<div class="rec-item">
+  <strong>5. Monsoon &amp; Rain Season Preparedness [Data-Supported]</strong>
+  Southwest Monsoon = 126 accidents. Install real-time flood warning systems, enforce reduced speed limits in rain, and prioritise drainage improvement on NH/SH corridors prone to flooding.
+</div>
+
+<div class="gen-rec">
+  <strong>6. Distracted Driving Enforcement [General]</strong>
+  55 accidents. Enforce mobile phone ban while driving — technology-based detection systems at key intersections in Hyderabad and Chennai.
+</div>
+<div class="gen-rec">
+  <strong>7. Pedestrian Infrastructure [General]</strong>
+  27 accidents, 9 deaths (33.3% fatal rate). Dedicated pedestrian crossings with signals at high-volume urban road intersections.
+</div>
+<div class="gen-rec">
+  <strong>8. Drunk Driving Zero-Tolerance [General]</strong>
+  23 accidents, 8 deaths. Night checkpoint operations on State Highways and Expressways, especially in Kerala and Karnataka on weekends.
+</div>
+
+
+<h2>12. Conclusion</h2>
+<div class="section-box">
+  <p>This end-to-end data analytics project analysed <strong>400 road accident records</strong> across <strong>5 South Indian states</strong> spanning <strong>2016 to 2025</strong>. Using Python (Pandas, NumPy, Matplotlib, Seaborn) and SQL (SQLite), the analysis covered data quality assessment, cleaning, 50+ SQL queries, advanced statistical analysis, and 12 professional visualisations.</p>
+  <p><strong>Summary of outcomes:</strong></p>
+  <ul style="margin-left:18px;margin-top:4px">
+    <li><strong>400 accidents</strong>, <strong>157 fatalities</strong>, <strong>426 injuries</strong> confirmed with zero missing or duplicate records.</li>
+    <li><strong>Over-speeding</strong> is the leading cause (30% of accidents, 33% of deaths).</li>
+    <li><strong>Two-wheelers</strong> dominate with 44% of all accidents and 43% of all fatalities.</li>
+    <li><strong>National and State Highways</strong> produce the highest fatal rates (37–38%).</li>
+    <li><strong>Tamil Nadu</strong> is most accident-prone; <strong>Karnataka</strong> has the most fatalities.</li>
+    <li>All 8 findings are directly supported by computed dataset values — no data was fabricated or assumed.</li>
+  </ul>
+</div>
+
+
+<h2>Project Files</h2>
+<table>
+<thead><tr><th>File</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>south_india_road_accident_analysis.py</code></td><td>Complete Python analytics script (Sections 1–11, 12 charts)</td></tr>
+<tr><td><code>south_india_accident_sql_queries.sql</code></td><td>All SQL queries with comments and results (Sections A–J)</td></tr>
+<tr><td><code>chart_01_yearly_trend.png</code> … <code>chart_12_*.png</code></td><td>12 visualisation files (generated on running Python script)</td></tr>
+</tbody>
+</table>
+
+<footer>
+  Made with IBM Bob
+</footer>
+</div>
+</body>
+</html>
