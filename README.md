@@ -28,10 +28,11 @@ What really causes road accidents in South India? I analysed **400 accident reco
 - `index.html`: full analysis report
 - `road-accident-analysis.py`: analysis script (cleaning, SQL queries, 12 charts)
 - `data/data-set.xlsx`: raw (uncleaned) dataset
+- `requirements.txt`: Python libraries needed
 
 ## ▶️ Run It
 
-    pip install pandas numpy matplotlib seaborn openpyxl
+    pip install -r requirements.txt
     python road-accident-analysis.py
 
 The script cleans the raw data, runs the SQL queries and saves 12 charts as PNG files.
@@ -39,6 +40,8 @@ The script cleans the raw data, runs the SQL queries and saves 12 charts as PNG 
 ## 💡 Takeaway
 
 Targeting **highway speeding, driver fatigue and night-time visibility** could save the most lives.
+
+> **Note:** This project uses a 400-record sample dataset (40 accidents per year), so findings illustrate the analysis method rather than official national statistics.
 
 ---
 👤 **Palakurthi Sri Nanditha** · [GitHub](https://github.com/nandithareddy22)
