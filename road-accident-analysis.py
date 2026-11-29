@@ -41,7 +41,7 @@ print("  SOUTH INDIA ROAD ACCIDENT ANALYSIS (2016–2025)")
 print("="*70)
 
 # Load the dataset
-FILE_PATH = r"c:\Users\sripu\OneDrive\Desktop\data set.xlsx"
+FILE_PATH = r"data/data-set.xlsx"
 df_raw = pd.read_excel(FILE_PATH, sheet_name="Accident_Data", engine="openpyxl")
 
 print(f"\n[DATA LOADED] Shape: {df_raw.shape[0]} rows × {df_raw.shape[1]} columns")
