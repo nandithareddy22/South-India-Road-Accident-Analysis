@@ -714,22 +714,22 @@ print("="*70)
 print("""
   FINDING 1 — HIGHEST FATALITY YEARS:
     2019 recorded the highest fatalities (25) despite having the same 40
-    accidents as other years. 2025 has the lowest (7, partial year).
-    Karnataka and Andhra Pradesh share the highest fatalities (40 and 39).
+    accidents as other years. 2025 has the lowest (7).
+    Karnataka (40) and Andhra Pradesh (30) have the most state-wise fatalities.
 
   FINDING 2 — TWO-WHEELERS ARE MOST DANGEROUS:
     Two-wheelers are involved in 176/400 accidents (44%) and 68 fatalities
     (43.3% of all deaths). Their fatal rate is 31.8%. This confirms
-    two-wheelers as the highest-risk vehicle category.
+    two-wheelers as the most frequently involved vehicle category.
 
   FINDING 3 — OVER-SPEEDING IS THE LEADING CAUSE:
     Over-speeding causes 120 accidents (30%) and 52 fatalities (33.1%
     of all deaths). Fatigue/Overloading causes 23 fatalities from only 39
     accidents — a fatal rate of 46.2%, the highest of any cause.
 
-  FINDING 4 — NATIONAL HIGHWAYS ARE DEADLIEST:
+  FINDING 4 — HIGHWAYS ARE THE DEADLIEST ROAD TYPES:
     National Highways have 115 accidents (28.75%) but 56 fatalities
-    (35.7%). Fatal rate = 37.4%. State Highways follow at 37.8% fatal rate.
+    (35.7%). Fatal rate = 37.4%. State Highways have the highest fatal rate (37.8%).
 
   FINDING 5 — DAYTIME ACCIDENTS OUTNUMBER NIGHTTIME BUT NIGHT IS MORE SEVERE:
     Day: 232 accidents (58%), Night: 168 (42%). However night's fatal
@@ -745,9 +745,9 @@ print("""
     February has 47 accidents — the highest month. March has the fewest (26).
     Southwest Monsoon season has 126 accidents — the most of any season.
 
-  FINDING 8 — KARNATAKA'S BENGALURU AND TAMIL Nadu'S CHENNAI ARE TOP CITIES:
-    Both Bengaluru and Chennai share 47 accidents each, with Hyderabad at 49
-    (highest single city). Top 5: Hyderabad(49), Chennai(47), Bengaluru(47),
+  FINDING 8 — HYDERABAD, CHENNAI AND BENGALURU ARE THE TOP CITIES:
+    Hyderabad leads with 49 accidents, followed by Chennai and Bengaluru with 47 each.
+    Top 5: Hyderabad(49), Chennai(47), Bengaluru(47),
     Coimbatore(22), Visakhapatnam(21).
 """)
 
@@ -762,8 +762,7 @@ print("""
   [DATA-SUPPORTED]
   1. SPEED ENFORCEMENT on National & State Highways:
      Over-speeding causes 120 accidents and 52 deaths. Install automated
-     speed cameras on NH corridors — particularly in Tamil Nadu and Karnataka
-     where NH fatalities are highest.
+     speed cameras on NH corridors — particularly in Andhra Pradesh, Karnataka and Tamil Nadu (13 NH fatalities each).
 
   2. TWO-WHEELER SAFETY CAMPAIGNS:
      176 accidents and 68 deaths involve two-wheelers. Mandatory helmet
@@ -789,14 +788,14 @@ print("""
      55 accidents due to distracted driving — enforcement of mobile-phone
      bans while driving.
   7. PEDESTRIAN SAFETY:
-     27 pedestrian-involved accidents with 9 fatalities (33.3% fatal rate).
+     27 pedestrian-involved accidents with 14 fatalities (33.3% fatal rate).
      Dedicated pedestrian crossings at urban road junctions.
   8. STATE-LEVEL ROAD SAFETY POLICIES:
      Karnataka (40 fatalities) and Andhra Pradesh (39) need priority
      investment in road safety infrastructure.
   9. DRUNK DRIVING ZERO-TOLERANCE:
      23 accidents due to drunk driving — night checkpoints on State Highways
-     and Expressways in Kerala and Karnataka.
+     and Expressways starting with Karnataka (9 cases) and Tamil Nadu (5).
 """)
 
 
@@ -815,8 +814,8 @@ print(f"""
   • Over-speeding is the single largest cause, contributing to 30% of all
     accidents and 33% of all deaths.
   • Two-wheelers dominate both accident frequency (44%) and fatality count (43%).
-  • National Highways and State Highways together account for over 50% of
-    all accidents but generate 73% of all fatalities.
+  • National Highways and State Highways together account for over 47% of
+    all accidents but generate 58% of all fatalities.
   • Tamil Nadu (104 accidents) is the most accident-prone state; Karnataka
     leads in fatalities (40).
   • The year 2019 was the deadliest (25 fatalities); data is uniform at
