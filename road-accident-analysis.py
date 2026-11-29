@@ -715,9 +715,9 @@ print("""
   FINDING 1 — HIGHEST FATALITY YEARS:
     2019 recorded the highest fatalities (25) despite having the same 40
     accidents as other years. 2025 has the lowest (7).
-    Karnataka (40) and Andhra Pradesh (30) have the most state-wise fatalities.
+    Karnataka (40) and Andhra Pradesh (39) have the most state-wise fatalities.
 
-  FINDING 2 — TWO-WHEELERS ARE MOST DANGEROUS:
+  FINDING 2 — TWO-WHEELERS ARE MOST FREQUENTLY INVOLVED:
     Two-wheelers are involved in 176/400 accidents (44%) and 68 fatalities
     (43.3% of all deaths). Their fatal rate is 31.8%. This confirms
     two-wheelers as the most frequently involved vehicle category.
@@ -775,8 +775,7 @@ print("""
 
   4. NIGHT-TIME ROAD SAFETY:
      Night fatal rate (33.3%) exceeds day (28.9%). Better street lighting,
-     reflective road markings, and night-driving awareness campaigns in
-     Hyderabad, Bengaluru, and Chennai are critical.
+     reflective road markings, and night-driving awareness campaigns in and Karnataka and Andhra Pradesh (highest night fatal rates) are critical.
 
   5. MONSOON SAFETY MEASURES:
      Southwest Monsoon accounts for 126/400 accidents. Install flood-warning
@@ -814,7 +813,7 @@ print(f"""
   • Over-speeding is the single largest cause, contributing to 30% of all
     accidents and 33% of all deaths.
   • Two-wheelers dominate both accident frequency (44%) and fatality count (43%).
-  • National Highways and State Highways together account for over 47% of
+  • National Highways and State Highways together account for 47% of
     all accidents but generate 58% of all fatalities.
   • Tamil Nadu (104 accidents) is the most accident-prone state; Karnataka
     leads in fatalities (40).
